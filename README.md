@@ -38,6 +38,13 @@ Add your `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to `.env`, run [`supab
 npm run dev
 ```
 
+To enable PDF parsing with Gemini:
+
+```bash
+supabase secrets set GEMINI_API_KEY=your_key
+supabase functions deploy parse-syllabus
+```
+
 ## Status
 
 Early rebuild. Previously prototyped as [`ENGRHUB`](https://github.com/Muheez001/ENGRHUB) on Firebase + Auth0; rebuilt here from scratch with a simpler, relational stack focused on shipping one department end-to-end first.
