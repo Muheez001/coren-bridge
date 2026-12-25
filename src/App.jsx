@@ -8,6 +8,8 @@ import {
   Layers,
 } from 'lucide-react'
 import { COURSES, DEPARTMENTS, UNIVERSITY } from './data/lasu200l'
+import { QUIZZES } from './data/quizzes'
+import QuizPanel from './components/QuizPanel'
 
 const STORAGE_KEY = 'coren-bridge:progress:v1'
 
@@ -23,6 +25,7 @@ function loadProgress() {
 export default function App() {
   const [selectedDept, setSelectedDept] = useState('ece')
   const [selectedCourseId, setSelectedCourseId] = useState('ece-201')
+  const [activeTab, setActiveTab] = useState('topics')
   const [progress, setProgress] = useState(loadProgress)
 
   useEffect(() => {
@@ -218,7 +221,37 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Topics Checklist */}
+                {/* Tabs */}
+                <div className="mt-6 flex gap-2 border-b border-zinc-800 pb-3">
+                  <button
+                    onClick={() => setActiveTab('topics')}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                      activeTab === 'topics'
+                        ? 'bg-emerald-500/15 text-emerald-300'
+                        : 'text-zinc-400 hover:text-zinc-200'
+                    }`}
+                  >
+                    Topics &amp; Gap ({activeCourse.topics.length})
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('quiz')}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                      activeTab === 'quiz'
+                        ? 'bg-emerald-500/15 text-emerald-300'
+                        : 'text-zinc-400 hover:text-zinc-200'
+                    }`}
+                  >
+                    Quick Drill ({(QUIZZES[activeCourse.id] || []).length})
+                  </button>
+                </div>
+
+                {activeTab === 'quiz' ? (
+                  <QuizPanel
+                    key={activeCourse.id}
+                    courseCode={activeCourse.code}
+                    questions={QUIZZES[activeCourse.id] || []}
+                  />
+                ) : (
                 <div className="mt-6">
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
                     Topic Breakdown &amp; Progress
@@ -286,6 +319,7 @@ export default function App() {
                     })}
                   </div>
                 </div>
+                )}
               </div>
             </section>
           )}
