@@ -3,6 +3,7 @@ import {
   CheckCircle2,
   Circle,
   ExternalLink,
+  FileUp,
   GraduationCap,
   Globe,
   Layers,
@@ -10,6 +11,7 @@ import {
 import { COURSES, DEPARTMENTS, UNIVERSITY } from './data/lasu200l'
 import { QUIZZES } from './data/quizzes'
 import QuizPanel from './components/QuizPanel'
+import SyllabusUpload from './components/SyllabusUpload'
 
 const STORAGE_KEY = 'coren-bridge:progress:v1'
 
@@ -26,6 +28,7 @@ export default function App() {
   const [selectedDept, setSelectedDept] = useState('ece')
   const [selectedCourseId, setSelectedCourseId] = useState('ece-201')
   const [activeTab, setActiveTab] = useState('topics')
+  const [uploadOpen, setUploadOpen] = useState(false)
   const [progress, setProgress] = useState(loadProgress)
 
   useEffect(() => {
@@ -95,6 +98,13 @@ export default function App() {
                 {completedCount}/{allDeptTopics.length}
               </div>
             </div>
+            <button
+              onClick={() => setUploadOpen(true)}
+              className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-semibold text-zinc-950 transition hover:bg-emerald-400"
+            >
+              <FileUp className="h-4 w-4" />
+              Upload PDF
+            </button>
           </div>
         </header>
 
@@ -325,6 +335,8 @@ export default function App() {
           )}
         </div>
       </div>
+
+      <SyllabusUpload open={uploadOpen} onClose={() => setUploadOpen(false)} />
     </div>
   )
 }
